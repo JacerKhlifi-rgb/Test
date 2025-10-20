@@ -1,0 +1,32 @@
+<h1>{{club.name}}</h1>
+ <a href="{{path('addJooueurToClub',{id:club.id})}}" class="btn btn-warning btn-sm">
+                            <i class="bi bi-pencil"></i> ajouter joueur
+                        </a>
+<table border="1" cellspacing="0" cellpadding="8">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>position</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in players %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.position}}</td>
+             
+                <td>
+                        
+                      
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4" style="text-align:center;">Aucun utilisateur trouvé</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

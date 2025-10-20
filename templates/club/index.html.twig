@@ -1,0 +1,32 @@
+
+
+<table border="1" cellspacing="0" cellpadding="8">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>City</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        {% for Club in result %}
+            <tr>
+                <td>{{ Club.id }}</td>
+                <td>{{ Club.name }}</td>
+                <td>{{ Club.city }}</td>
+             
+                <td>
+                        
+                       <a href="{{path('show_players',{id:Club.id})}}" class="btn btn-warning btn-sm">
+                            <i class="bi bi-pencil"></i> voir joueurs
+                        </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4" style="text-align:center;">Aucun utilisateur trouvé</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
